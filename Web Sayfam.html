@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmet Salih Dinç | Siber Güvenlik &amp; 3D Oyun Geliştirici Portfolyosu</title>
+    <meta name="description" content="Ahmet Salih Dinç — Ondokuz Mayıs Üniversitesi (OMÜ) Bilişim Güvenliği Teknolojisi öğrencisi &amp; 3D Indie Oyun Geliştiricisi. IAM, Web Güvenliği, SDN Ağ İzolasyonu ve Şaşkın Hırsız projeleri.">
+    <meta name="keywords" content="Ahmet Salih Dinç, Siber Güvenlik, Bilişim Güvenliği Teknolojisi, Ondokuz Mayıs Üniversitesi, OMÜ, Keycloak, Penetration Testing, Mininet SDN, Şaşkın Hırsız, Portfolyo">
+    <meta name="author" content="Ahmet Salih Dinç">
+    <meta name="theme-color" content="#040807">
+
+    <!-- Open Graph / Sosyal Medya Önizleme Meta Etiketleri -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ahmet Salih Dinç — Siber Güvenlik &amp; 3D Oyun Geliştirici">
+    <meta property="og:description" content="Kimlik ve Erişim Yönetimi (IAM), Web Zafiyet Analizi, SDN Ağ İzolasyonu ve 3D Oyun Geliştirme üzerine uygulamalı portfolyo.">
+    <meta property="og:locale" content="tr_TR">
+
+    <!-- Özel Geometrik 'ASD' SVG Sekme İkonu -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23040807'/%3E%3Cpolygon points='32,6 56,19 56,45 32,58 8,45 8,19' fill='none' stroke='%2310b981' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='18' fill='%23f8fafc'%3EASD%3C/text%3E%3Ccircle cx='32' cy='12' r='3' fill='%23fbbf24'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter (Clean Modern Typography), JetBrains Mono (Badges) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                        heading: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                        hero: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-obsidian: #040807;
+            --card-surface: #09110f;
+            --border-hairline: rgba(16, 185, 129, 0.16);
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* ==========================================
+           TEMİZ İSİM TİPOGRAFİSİ & KRİPTOLOJİK ÇÖZÜLME EFEKTİ
+           (Tamamı Nane -> Zümrüt -> Altın Gradyan)
+           ========================================== */
+        .hero-name-wrap {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .hero-word-clean {
+            display: inline-block;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            transition: opacity 0.25s ease;
+        }
+
+        /* Üst Satır ("Ahmet Salih"): Baştan Sona Nane -> Zümrüt -> Sıcak Altın Gradyan */
+        .hero-word-top-full {
+            background: linear-gradient(125deg, #6ee7b7 0%, #34d399 36%, #10b981 68%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Alt Satır ("Dinç"): Nane -> Zümrüt -> Sıcak Altın Gradyan */
+        .hero-word-dinc {
+            background: linear-gradient(125deg, #6ee7b7 0%, #34d399 35%, #10b981 65%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Şifre Çözülmesi Tamamlandıktan Sonra Geçen Yumuşak Işık Dalgası */
+        @keyframes heroShimmerSweep {
+            0% {
+                opacity: 0;
+                transform: translateX(-110%) skewX(-18deg);
+            }
+            30% {
+                opacity: 0.75;
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(130%) skewX(-18deg);
+            }
+        }
+
+        .hero-shimmer-beam {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(52, 211, 153, 0.16) 45%,
+                rgba(251, 191, 36, 0.22) 55%,
+                transparent 100%
+            );
+            opacity: 0;
+        }
+
+        .hero-shimmer-beam.active {
+            animation: heroShimmerSweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* ==========================================
+           TAKTİKSEL SİBER-TOPOGRAFİ & DEVRE ARKA PLANI
+           ========================================== */
+        .bg-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .ambient-emerald {
+            position: absolute;
+            top: -12%;
+            left: -8%;
+            width: 52vw;
+            height: 52vw;
+            max-width: 720px;
+            max-height: 720px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.13) 0%, rgba(6, 78, 59, 0.05) 50%, transparent 74%);
+            filter: blur(70px);
+        }
+
+        .ambient-gold {
+            position: absolute;
+            top: 12%;
+            right: -10%;
+            width: 44vw;
+            height: 44vw;
+            max-width: 600px;
+            max-height: 600px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, rgba(16, 185, 129, 0.04) 48%, transparent 74%);
+            filter: blur(75px);
+        }
+
+        .tactical-micro-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(16, 185, 129, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 90% 75% at 50% 35%, #000 30%, transparent 95%);
+            -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 35%, #000 30%, transparent 95%);
+        }
+
+        @keyframes radarSlowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .hud-radar-spin {
+            transform-origin: center;
+            animation: radarSlowSpin 60s linear infinite;
+        }
+
+        .edge-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, transparent 52%, rgba(2, 4, 3, 0.86) 100%);
+        }
+
+        /* Üst Lazer Okuma İlerleme Çubuğu */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2.5px;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981 0%, #34d399 55%, #fbbf24 100%);
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.75);
+            z-index: 60;
+            transition: width 0.08s ease-out;
+        }
+
+        /* Bento Kart & Operatör Kartı: Spotlight + Mikro-Eğim */
+        .bento-card {
+            position: relative;
+            background: linear-gradient(165deg, rgba(10, 17, 15, 0.88) 0%, rgba(5, 10, 8, 0.95) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-hairline);
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                440px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(16, 185, 129, 0.12),
+                rgba(251, 191, 36, 0.045) 44%,
+                transparent 72%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+
+        .bento-card:hover {
+            border-color: rgba(16, 185, 129, 0.42);
+            box-shadow: 0 24px 52px -20px rgba(0, 0, 0, 0.92), 0 0 28px -12px rgba(16, 185, 129, 0.2);
+        }
+
+        .bento-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sağ Operatör Kimlik Kartı */
+        .operator-card {
+            position: relative;
+            background: linear-gradient(155deg, rgba(11, 20, 17, 0.93) 0%, rgba(5, 9, 8, 0.97) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.26);
+            box-shadow:
+                0 28px 60px -18px rgba(0, 0, 0, 0.92),
+                inset 0 1px 0 0 rgba(248, 250, 252, 0.07);
+        }
+
+        .operator-card::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.5), rgba(251, 191, 36, 0.32), rgba(16, 185, 129, 0.08));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Üst Yüzen Navigasyon */
+        .floating-header {
+            background: rgba(6, 11, 9, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+            box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.85);
+        }
+
+        .nav-pill.active {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        /* Scroll Reveal Geçişi */
+        .reveal-block {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-block.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Seçili Proje Öğesi */
+        .project-tab {
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            background: rgba(9, 16, 14, 0.78);
+            backdrop-filter: blur(10px);
+            transition: all 0.25s ease;
+        }
+        .project-tab:hover {
+            border-color: rgba(16, 185, 129, 0.42);
+            background: rgba(14, 24, 21, 0.92);
+            transform: translateX(4px);
+        }
+        .project-tab.active {
+            border-color: rgba(16, 185, 129, 0.7);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(251, 191, 36, 0.07));
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #040807; }
+        ::-webkit-scrollbar-thumb { background: #14241f; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/25 selection:text-amber-300">
+
+    <!-- ==========================================
+         TAKTİKSEL SİBER-TOPOGRAFİ & DEVRE ARKA PLANI
+         ========================================== -->
+    <div class="bg-stage" aria-hidden="true">
+        <div class="ambient-emerald"></div>
+        <div class="ambient-gold"></div>
+        <div class="tactical-micro-grid"></div>
+
+        <!-- Taktiksel HUD Radar Katmanı -->
+        <svg class="absolute -top-24 -right-24 w-[540px] h-[540px] opacity-[0.17] text-emerald-400" viewBox="0 0 500 500" fill="none">
+            <defs>
+                <radialGradient id="radarSweepGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <circle cx="250" cy="250" r="220" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 8"/>
+            <circle cx="250" cy="250" r="165" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="0.6" stroke-dasharray="2 10"/>
+            <circle cx="250" cy="250" r="110" stroke="currentColor" stroke-width="0.7"/>
+            <g class="hud-radar-spin">
+                <path d="M250 250 L410 95 A220 220 0 0 1 470 250 Z" fill="url(#radarSweepGrad)"/>
+                <line x1="250" y1="20" x2="250" y2="480" stroke="currentColor" stroke-opacity="0.3" stroke-width="0.5"/>
+                <line x1="20" y1="250" x2="480" y2="250" stroke="currentColor" stroke-opacity="0.3" stroke-width="0.5"/>
+                <path d="M250 250 L410 95" stroke="#10b981" stroke-width="1.2" stroke-opacity="0.8"/>
+            </g>
+        </svg>
+
+        <!-- Şifreli Devre Yolları & Veri Paketleri Kanvası -->
+        <canvas id="cyber-circuit-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+        <!-- Kenar Vinyeti -->
+        <div class="edge-vignette"></div>
+    </div>
+
+    <!-- Üst Lazer Kaydırma İlerleme Çubuğu -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Bildirim Toast Kutusu -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==========================================
+         1. FLOATING MINIMAL NAVIGATION BAR (NO TERMINAL)
+         ========================================== -->
+    <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 pointer-events-none">
+        <div class="max-w-5xl mx-auto floating-header pointer-events-auto rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-3">
+            <!-- Sol: Özel Geometrik 'ASD' SVG Monogramı -->
+            <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                <svg class="w-7 h-7 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="#07110e" stroke="#10b981" stroke-width="3"/>
+                    <polygon points="32,11 51,22 51,42 32,53 13,42 13,22" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+                    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="16" fill="#f8fafc">ASD</text>
+                </svg>
+                <span class="hidden sm:inline font-mono text-xs font-semibold tracking-wider text-slate-300">
+                    ASD <span class="text-emerald-400">//</span> <span class="text-amber-400">SEC.PORTFOLIO</span>
+                </span>
+            </a>
+
+            <!-- Orta: Smooth-Scroll Hap Linkler -->
+            <nav aria-label="Ana Gezinme" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                <a href="#hakkimda" data-nav="hakkimda" data-i18n="nav_about" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white border border-transparent whitespace-nowrap transition-all">Hakkımda</a>
+                <a href="#projeler" data-nav="projeler" data-i18n="nav_projects" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white border border-transparent whitespace-nowrap transition-all">Projeler</a>
+                <a href="#iletisim" data-nav="iletisim" data-i18n="nav_contact" class="nav-pill px-3 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white border border-transparent whitespace-nowrap transition-all">İletişim</a>
+            </nav>
+
+            <!-- Sağ: Anlık TR / EN Dil Değiştirici -->
+            <button id="lang-btn" type="button" aria-label="Dil Değiştir" class="shrink-0 px-3 py-1.5 rounded-full bg-[#040807]/90 border border-emerald-500/30 hover:border-amber-400/60 font-mono text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                <span id="lang-tr" class="text-emerald-400">TR</span>
+                <span class="text-slate-600">/</span>
+                <span id="lang-en" class="text-slate-400">EN</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. ASYMMETRIC SPLIT-HERO SECTION
+         ========================================== -->
+    <section id="hero-section" class="relative z-10 pt-32 pb-20 sm:pt-40 sm:pb-24 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- SOL KOLON (7 Kolon): Üst Rozet, Kriptolojik Şifre Çözme İsim Başlığı & Odak Etiketleri -->
+            <div class="lg:col-span-7 space-y-6 text-left">
+                <!-- Üst Durum Rozeti -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#09120f]/90 border border-emerald-500/25 font-mono text-[11px] sm:text-xs text-emerald-300 shadow-lg">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                    </span>
+                    <span data-i18n="hero_pill">CYBERSECURITY &amp; 3D GAME DEV // OMÜ</span>
+                </div>
+
+                <!-- Kriptolojik Şifre Çözme (Cyber-Decrypt) İsim Sunumu -->
+                <div class="hero-name-wrap" id="hero-name-trigger" title="Şifre çözme animasyonunu tekrar oynatmak için tıklayın">
+                    <div id="hero-shimmer" class="hero-shimmer-beam rounded-xl" aria-hidden="true"></div>
+                    <h1 aria-label="Ahmet Salih Dinç" class="inline-flex flex-col items-center font-hero font-extrabold tracking-tight leading-[1.08]">
+                        <span id="decrypt-top" style="font-size: clamp(2.35rem, 5.2vw, 4.35rem);" class="hero-word-clean hero-word-top-full block whitespace-nowrap">Ahmet Salih</span>
+                        <span id="decrypt-dinc" style="font-size: clamp(2.35rem, 5.2vw, 4.35rem);" class="hero-word-clean hero-word-dinc block text-center self-center mt-1.5">Dinç</span>
+                    </h1>
+                </div>
+
+                <!-- Özlü Editoryal Alt Başlık -->
+                <p data-i18n="hero_lead" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                    Sunucu ve ağ mimarileri, kimlik ve erişim yönetimi (IAM), uygulama güvenliği ve 3D Indie oyun geliştirme alanlarında üretim yapan Bilişim Güvenliği Teknolojisi öğrencisi.
+                </p>
+
+                <!-- Yatay Mimari Odak Etiketleri -->
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                    <span data-i18n="tag_rb" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
+                        Red / Blue Team
+                    </span>
+                    <span data-i18n="tag_iam" class="px-3 py-1.5 rounded-lg bg-[#09120f] border border-emerald-500/20 text-slate-200">
+                        IAM &amp; Step-up Auth
+                    </span>
+                    <span data-i18n="tag_sdn" class="px-3 py-1.5 rounded-lg bg-[#09120f] border border-emerald-500/20 text-slate-200">
+                        Network Micro-Segmentation
+                    </span>
+                    <span data-i18n="tag_game" class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-300">
+                        3D Indie Game Dev
+                    </span>
+                </div>
+
+                <!-- Hızlı Aksiyon Butonları -->
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#projeler" data-i18n="hero_cta1" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#040807] font-semibold text-sm transition-all shadow-[0_0_28px_-4px_rgba(16,185,129,0.55)] inline-flex items-center gap-2">
+                        <span>Projeleri İncele</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="#iletisim" data-i18n="hero_cta2" class="px-5 py-3 rounded-xl bg-[#09120f]/95 hover:bg-[#0e1a16] text-slate-100 border border-emerald-500/30 hover:border-amber-400/60 font-semibold text-sm transition-all inline-flex items-center gap-2">
+                        <i class="fa-regular fa-paper-plane text-amber-400 text-xs"></i>
+                        <span>İletişime Geç</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SAĞ KOLON (5 Kolon): İnteraktif 3D Cam "Live Operator ID Card" -->
+            <div class="lg:col-span-5">
+                <div class="bento-card operator-card rounded-3xl p-6 sm:p-7 space-y-5">
+                    <!-- Üst Kart Başlığı & AUTH Rozeti -->
+                    <div class="bento-content flex items-center justify-between gap-2 pb-4 border-b border-emerald-500/15">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-amber-500/15 border border-emerald-400/35 flex items-center justify-center font-mono font-bold text-xs text-[#f8fafc]">
+                                ASD
+                            </div>
+                            <div>
+                                <div class="font-mono text-[10px] tracking-widest text-slate-400">OPERATOR_ID // ASD-06</div>
+                                <div class="font-heading text-sm font-bold text-white">Ahmet Salih Dinç</div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-mono text-[10px] font-semibold text-emerald-300 flex items-center gap-1.5 shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            AUTH: VERIFIED // LoA-2
+                        </span>
+                    </div>
+
+                    <!-- Çekirdek Profil Özeti -->
+                    <div class="bento-content space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl bg-[#040807]/80 border border-emerald-500/10">
+                            <span class="font-mono text-[11px] text-slate-400" data-i18n="op_age_loc">YAŞ / KONUM</span>
+                            <span class="text-slate-100 font-medium">21 • Ankara / Samsun (OMÜ)</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-xl bg-[#040807]/80 border border-emerald-500/10">
+                            <span class="font-mono text-[11px] text-slate-400" data-i18n="op_uni">BÖLÜM</span>
+                            <span class="text-amber-300 font-medium text-right" data-i18n="op_dept_val">Bilişim Güvenliği Teknolojisi</span>
+                        </div>
+                    </div>
+
+                    <!-- Canlı Odak & Teknik Telemetri -->
+                    <div class="bento-content space-y-2.5 pt-0.5">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-slate-400">
+                            <span data-i18n="op_telemetry">ACTIVE ENGINEERING DOMAINS</span>
+                            <span class="text-emerald-400">ONLINE</span>
+                        </div>
+
+                        <div class="space-y-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-[#040807]/75 border border-emerald-500/15 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-200 font-medium">Web / AppSec &amp; Red Team</span>
+                                    <span class="font-mono text-emerald-400 text-[10px]">Burp / Kali / OWASP</span>
+                                </div>
+                                <div class="h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+                                    <div class="h-full w-[88%] rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300"></div>
+                                </div>
+                            </div>
+
+                            <div class="p-2.5 rounded-xl bg-[#040807]/75 border border-emerald-500/15 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-200 font-medium">IAM &amp; Keycloak Architecture</span>
+                                    <span class="font-mono text-amber-300 text-[10px]">OIDC / WebAuthn</span>
+                                </div>
+                                <div class="h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+                                    <div class="h-full w-[85%] rounded-full bg-gradient-to-r from-emerald-400 to-amber-400"></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="p-2.5 rounded-xl bg-[#040807]/75 border border-emerald-500/15">
+                                    <div class="font-mono text-[10px] text-slate-400">Mininet SDN</div>
+                                    <div class="text-emerald-300 font-semibold mt-0.5">OpenFlow / OVS</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#040807]/75 border border-amber-500/20">
+                                    <div class="font-mono text-[10px] text-slate-400">3D Stealth Game</div>
+                                    <div class="text-amber-300 font-semibold mt-0.5">Unity / C# / Android</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alt Güvenlik Standardı Şeridi -->
+                    <div class="bento-content pt-3 border-t border-emerald-500/15 flex items-center justify-between font-mono text-[10px] text-slate-400">
+                        <span>PROTO: OIDC • OWASP • SDN</span>
+                        <span class="text-emerald-400">SHA-256 VERIFIED</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 space-y-24 pb-24">
+
+        <!-- ==========================================
+             3. BENTO GRID — HAKKIMDA & YETKİNLİKLER (NO TERMINAL)
+             ========================================== -->
+        <section id="hakkimda" class="scroll-mt-24 space-y-4 reveal-block">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs text-emerald-400">01 //</span>
+                    <h2 data-i18n="sec1_title" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Hakkımda &amp; Akademik Odak</h2>
+                </div>
+                <span class="font-mono text-[11px] text-slate-500 hidden sm:inline">PROFILE_OVERVIEW</span>
+            </div>
+
+            <!-- Üst Bento Satırı: Sol Biyografi (7 Kolon) + Sağ Uzmanlık & Metrik Kartları (5 Kolon) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <!-- Sol Bento Card: Biyografi -->
+                <div class="lg:col-span-7 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div class="bento-content space-y-4">
+                        <div class="inline-flex items-center gap-2 font-mono text-xs text-amber-400">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span data-i18n="about_tag">KİMLİK &amp; MÜHENDİSLİK YAKLAŞIMI</span>
+                        </div>
+                        <p data-i18n="about_p1" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                            Merhaba, ben <strong class="text-white font-semibold">Ahmet Salih Dinç</strong>. 21 yaşındayım, Ankara doğumluyum ve <strong class="text-emerald-400 font-medium">Ondokuz Mayıs Üniversitesi (OMÜ) Bilişim Güvenliği Teknolojisi</strong> bölümünde eğitimime devam ediyorum.
+                        </p>
+                        <p data-i18n="about_p2" class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Uygulamalı ofansif ve defansif laboratuvar çalışmalarıyla web uygulama zafiyet analizi, Keycloak tabanlı kimlik ve erişim yönetimi (IAM) ile Mininet SDN ağ segmentasyonu üzerine uzmanlaşıyorum. Güvenlik araştırmalarımın yanında <strong class="text-slate-200 font-medium">Unity, C# ve Android Studio ile 3D Indie mobil oyun geliştirme</strong> projeleri üreterek sistem mühendisliğini yaratıcı yazılım mimarisiyle birleştiriyorum.
+                        </p>
+                    </div>
+
+                    <div class="bento-content pt-6 mt-6 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-400">
+                        <span><i class="fa-solid fa-location-dot text-emerald-400 mr-1.5"></i>Ankara → Samsun (OMÜ)</span>
+                        <span class="text-amber-400" data-i18n="about_focus_badge">Red/Blue Lab • IAM • SDN • 3D Dev</span>
+                    </div>
+                </div>
+
+                <!-- Sağ Bento Kolonu: Kategorize Edilmiş Teknoloji Yığını + 3 Metrik Kutusu -->
+                <div class="lg:col-span-5 flex flex-col gap-4 justify-between">
+                    <div class="bento-card rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <div class="bento-content space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-emerald-400">TECH_ECOSYSTEM</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 font-mono text-[10px] text-amber-300">STACK</span>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <div class="p-3 rounded-xl bg-[#040807]/80 border border-emerald-500/15">
+                                    <div class="font-mono text-[10px] text-slate-400 mb-1.5" data-i18n="eco_sec_lbl">SİBER GÜVENLİK, IAM &amp; AĞ ALTYAPISI</div>
+                                    <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Keycloak</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">OAuth2 / OIDC</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Burp Suite</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Kali Linux</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Mininet / OVS</span>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-[#040807]/80 border border-amber-500/15">
+                                    <div class="font-mono text-[10px] text-slate-400 mb-1.5" data-i18n="eco_dev_lbl">3D OYUN &amp; YAZILIM GELİŞTİRME</div>
+                                    <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                                        <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">Unity 3D</span>
+                                        <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">C#</span>
+                                        <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">Android Studio</span>
+                                        <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">Python / Flask</span>
+                                        <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">Git</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Temiz Metrik Kutusu -->
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="bento-card rounded-xl p-3.5 text-center">
+                            <div class="bento-content">
+                                <div class="font-heading text-sm sm:text-base font-bold text-white">21 Yaş</div>
+                                <div data-i18n="m_city" class="font-mono text-[10px] text-emerald-400 mt-0.5">Ankara</div>
+                            </div>
+                        </div>
+                        <div class="bento-card rounded-xl p-3.5 text-center">
+                            <div class="bento-content">
+                                <div class="font-heading text-sm sm:text-base font-bold text-amber-400">OMÜ</div>
+                                <div class="font-mono text-[10px] text-slate-300 mt-0.5">BGT</div>
+                            </div>
+                        </div>
+                        <div class="bento-card rounded-xl p-3.5 text-center">
+                            <div class="bento-content">
+                                <div class="font-heading text-sm sm:text-base font-bold text-emerald-400">Sec + 3D</div>
+                                <div class="font-mono text-[10px] text-slate-300 mt-0.5">Dev</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alt 4-Sütun Bento Şeridi: Dört Temel Mühendislik Alanı -->
+            <div class="bento-card rounded-2xl p-6 sm:p-7">
+                <div class="bento-content space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-emerald-500/15">
+                        <div>
+                            <span class="font-mono text-[11px] text-emerald-400">CORE_PILLARS // SİBER GÜVENLİK &amp; 3D YAZILIM</span>
+                            <h3 data-i18n="dept_title" class="text-lg sm:text-xl font-bold text-white mt-0.5">Dört Temel Teknik Uzmanlık Alanı</h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-xl bg-[#040807]/85 border border-emerald-500/15 hover:border-amber-400/40 transition-colors space-y-2">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400">
+                                <i class="fa-solid fa-bug-slash text-xs"></i>
+                            </div>
+                            <h4 data-i18n="p1_title" class="font-semibold text-white text-sm">Ofansif &amp; Web Güvenliği</h4>
+                            <p data-i18n="p1_desc" class="text-xs text-slate-400 leading-relaxed">
+                                Burp Suite ile HTTP trafik analizi, OWASP Top 10 zafiyet tespiti (SQLi, XSS, IDOR) ve güvenli kod yamaları.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-[#040807]/85 border border-emerald-500/15 hover:border-emerald-500/40 transition-colors space-y-2">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+                                <i class="fa-solid fa-key text-xs"></i>
+                            </div>
+                            <h4 data-i18n="p2_title" class="font-semibold text-white text-sm">Kimlik &amp; Erişim Yönetimi</h4>
+                            <p data-i18n="p2_desc" class="text-xs text-slate-400 leading-relaxed">
+                                Keycloak, OAuth2/OIDC token güvenliği, MFA ve risk odaklı Step-up Authentication (LoA-1 / LoA-2) akışları.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-[#040807]/85 border border-emerald-500/15 hover:border-emerald-500/40 transition-colors space-y-2">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+                                <i class="fa-solid fa-network-wired text-xs"></i>
+                            </div>
+                            <h4 data-i18n="p3_title" class="font-semibold text-white text-sm">Ağ Mimarisi &amp; SDN</h4>
+                            <p data-i18n="p3_desc" class="text-xs text-slate-400 leading-relaxed">
+                                Mininet &amp; OpenFlow ile alt ağ izolasyonu, SDN akış denetimi ve ağ içi yanal hareket engelleme.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-[#040807]/85 border border-emerald-500/15 hover:border-amber-400/40 transition-colors space-y-2">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400">
+                                <i class="fa-solid fa-cube text-xs"></i>
+                            </div>
+                            <h4 data-i18n="p4_title" class="font-semibold text-white text-sm">3D Oyun Geliştirme</h4>
+                            <p data-i18n="p4_desc" class="text-xs text-slate-400 leading-relaxed">
+                                Unity, C# ve Android Studio ile 3D sahne tasarımı, muhafız AI görüş konisi ve gizlilik (stealth) mekanikleri.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs text-amber-400">02 //</span>
+                    <h2 data-i18n="sec2_title" class="text-xl sm:text-2xl font-bold text-white tracking-tight">Projeler &amp; Mimari Vitrin</h2>
+                </div>
+                <!-- Kategori Filtre Sekmeleri -->
+                <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]" role="tablist" aria-label="Proje Kategorileri">
+                    <button type="button" onclick="filterProjects('all')" data-filter="all" data-i18n="flt_all" class="filter-pill px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition-all cursor-pointer">Tümü</button>
+                    <button type="button" onclick="filterProjects('security')" data-filter="security" data-i18n="flt_sec" class="filter-pill px-3 py-1 rounded-full bg-[#09120f] border border-emerald-500/15 text-slate-400 hover:text-white transition-all cursor-pointer">Siber Güvenlik</button>
+                    <button type="button" onclick="filterProjects('game')" data-filter="game" data-i18n="flt_game" class="filter-pill px-3 py-1 rounded-full bg-[#09120f] border border-emerald-500/15 text-slate-400 hover:text-white transition-all cursor-pointer">Oyun Geliştirme</button>
+                    <button type="button" onclick="filterProjects('network')" data-filter="network" data-i18n="flt_net" class="filter-pill px-3 py-1 rounded-full bg-[#09120f] border border-emerald-500/15 text-slate-400 hover:text-white transition-all cursor-pointer">Ağ &amp; Sistem</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- Sol Kolon (5 Kolon): Seçilebilir 5 Proje Listesi -->
+                <div class="lg:col-span-5 flex flex-col gap-3" id="project-selector-list">
+                    <button type="button" onclick="selectProject(0)" data-proj="0" data-cat="game" class="project-tab active text-left p-4 rounded-2xl cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-[11px] text-emerald-400 mb-1">
+                            <span>01 // 3D STEALTH GAME</span>
+                            <i class="fa-solid fa-gamepad text-[11px] text-amber-400"></i>
+                        </div>
+                        <div data-i18n="proj0_name" class="font-heading font-bold text-white text-sm sm:text-base">Şaşkın Hırsız — 3D Stealth Mobil Oyunu</div>
+                        <div data-i18n="proj0_short" class="text-xs text-slate-400 mt-1">Unity / C# / Android, Muhafız AI Görüş Konisi &amp; Çoklu Dil</div>
+                    </button>
+
+                    <button type="button" onclick="selectProject(1)" data-proj="1" data-cat="security" class="project-tab text-left p-4 rounded-2xl cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-[11px] text-amber-400 mb-1">
+                            <span>02 // IAM &amp; OIDC</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                        <div data-i18n="proj1_name" class="font-heading font-bold text-white text-sm sm:text-base">Keycloak Step-Up Authentication (LoA-1 &amp; LoA-2)</div>
+                        <div data-i18n="proj1_short" class="text-xs text-slate-400 mt-1">OAuth2/OIDC, WebAuthn/OTP &amp; Bankacılık İstemci Akışları</div>
+                    </button>
+
+                    <button type="button" onclick="selectProject(2)" data-proj="2" data-cat="security" class="project-tab text-left p-4 rounded-2xl cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-[11px] text-emerald-400 mb-1">
+                            <span>03 // APPSEC LAB</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                        <div data-i18n="proj2_name" class="font-heading font-bold text-white text-sm sm:text-base">Web &amp; Uygulama Sunucu Güvenlik Lab</div>
+                        <div data-i18n="proj2_short" class="text-xs text-slate-400 mt-1">SQLi, XSS, IDOR, Mass Assignment &amp; OWASP Top 10 Yamaları</div>
+                    </button>
+
+                    <button type="button" onclick="selectProject(3)" data-proj="3" data-cat="network" class="project-tab text-left p-4 rounded-2xl cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-[11px] text-amber-400 mb-1">
+                            <span>04 // SDN NETWORK</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                        <div data-i18n="proj3_name" class="font-heading font-bold text-white text-sm sm:text-base">Mininet SDN Mikro-Segmentasyonu</div>
+                        <div data-i18n="proj3_short" class="text-xs text-slate-400 mt-1">192.168.1.0/24 &amp; 192.168.2.0/24 İzole Alt Ağlar, OpenFlow</div>
+                    </button>
+
+                    <button type="button" onclick="selectProject(4)" data-proj="4" data-cat="network" class="project-tab text-left p-4 rounded-2xl cursor-pointer">
+                        <div class="flex items-center justify-between font-mono text-[11px] text-emerald-400 mb-1">
+                            <span>05 // CRYPTO &amp; SYSTEM</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                        <div data-i18n="proj4_name" class="font-heading font-bold text-white text-sm sm:text-base">SHA-256 Disk &amp; Dosya Bütünlük Otomasyonu</div>
+                        <div data-i18n="proj4_short" class="text-xs text-slate-400 mt-1">Python Otomatik Yedekleme &amp; Kurcalama Tespiti (Tamper-Detection)</div>
+                    </button>
+                </div>
+
+                <!-- Sağ Kolon (7 Kolon): Dinamik Mimari Akış & Teknik Detay Vitrini -->
+                <div class="lg:col-span-7 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div id="detail-panel-body" class="bento-content space-y-6 transition-opacity duration-200">
+                        <div class="space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span id="detail-badge" class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-400">
+                                    3D Stealth Mobil Oyunu
+                                </span>
+                                <span id="detail-standard" class="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 font-mono text-[10px] text-amber-300">
+                                    3D AI &amp; WEBGL BUILD
+                                </span>
+                            </div>
+                            <h3 id="detail-title" class="text-xl sm:text-2xl font-bold text-white">
+                                Şaşkın Hırsız — 3D Stealth Mobil Oyunu
+                            </h3>
+                            <p id="detail-summary" class="text-slate-300 text-sm leading-relaxed">
+                                Android, Unity ve C# ile geliştirilen 3D gizlilik (stealth) mobil oyunu. Muhafız yapay zekasının görüş konisi ve devriye rotaları, zeminde bırakılan ayak izi takibi ve çoklu dil desteği (localization) ile tasarlanıp canlı WebGL demosu ve GitHub kaynak deposuyla yayınlandı.
+                            </p>
+                        </div>
+
+                        <!-- Görsel Node-to-Node Mimari Akış Diyagramı -->
+                        <div class="p-4 sm:p-5 rounded-xl bg-[#040807]/90 border border-emerald-500/20 space-y-3">
+                            <div class="font-mono text-[11px] text-slate-400 flex items-center justify-between">
+                                <span><i class="fa-solid fa-diagram-project text-amber-400 mr-1.5"></i><span data-i18n="flow_caption">SİSTEM &amp; VERİ AKIŞ DİYAGRAMI</span></span>
+                                <span id="detail-status" class="text-emerald-400">LIVE_BUILD</span>
+                            </div>
+
+                            <div id="detail-flow" class="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
+                                <!-- JS tarafından dinamik doldurulur -->
+                            </div>
+                        </div>
+
+                        <!-- Canlı Proje / Oyun Aksiyon Butonları -->
+                        <div id="detail-actions" class="hidden flex-wrap items-center gap-3 pt-1">
+                            <!-- JS tarafından dinamik doldurulur -->
+                        </div>
+                    </div>
+
+                    <!-- Kullanılan Teknolojiler -->
+                    <div class="bento-content pt-6 mt-6 border-t border-emerald-500/15 space-y-2.5">
+                        <div data-i18n="stack_label" class="font-mono text-[11px] text-slate-500 uppercase tracking-wider">Kullanılan Teknolojiler &amp; Araçlar</div>
+                        <div id="detail-tags" class="flex flex-wrap gap-2 font-mono text-xs">
+                            <!-- JS tarafından dinamik doldurulur -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. MODERN 2x2 BENTO CONTACT CARDS (ALL REAL LINKS)
+             ========================================== -->
+        <section id="iletisim" class="scroll-mt-24 reveal-block">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+                <div>
+                    <span class="font-mono text-xs text-emerald-400">03 // CONNECT</span>
+                    <h2 data-i18n="contact_title" class="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">İletişim</h2>
+                </div>
+                <p data-i18n="contact_sub" class="text-slate-400 text-sm">
+                    Staj, proje iş birlikleri veya teknik görüşmeler için doğrudan ulaşabilirsiniz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 1. E-posta Kartı -->
+                <div class="bento-card rounded-2xl p-5 sm:p-6 flex items-center justify-between gap-4">
+                    <a href="mailto:aahmetdinc0606@gmail.com" class="bento-content flex items-center gap-4 min-w-0 group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0 group-hover:bg-emerald-500 group-hover:text-[#040807] transition-colors">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-mono text-[11px] text-slate-400">E-POSTA</div>
+                            <div class="font-mono text-xs sm:text-sm font-semibold text-white truncate group-hover:text-emerald-400 transition-colors">
+                                aahmetdinc0606@gmail.com
+                            </div>
+                        </div>
+                    </a>
+                    <button type="button" onclick="copyEmail()" data-i18n="copy_btn" class="bento-content shrink-0 px-3 py-1.5 rounded-lg bg-[#040807] border border-emerald-500/25 hover:border-amber-400/60 font-mono text-xs text-amber-400 transition-colors cursor-pointer">
+                        Kopyala
+                    </button>
+                </div>
+
+                <!-- 2. LinkedIn Kartı -->
+                <a href="https://www.linkedin.com/in/ahmet-salih-din%C3%A7-b929b8338" target="_blank" rel="noopener noreferrer" class="bento-card rounded-2xl p-5 sm:p-6 flex items-center justify-between gap-4 group">
+                    <div class="bento-content flex items-center gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0 group-hover:bg-amber-400 group-hover:text-[#040807] transition-colors">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-mono text-[11px] text-slate-400">LINKEDIN</div>
+                            <div class="font-mono text-xs sm:text-sm font-semibold text-white truncate group-hover:text-amber-400 transition-colors">
+                                linkedin.com/in/ahmet-salih-dinç
+                            </div>
+                        </div>
+                    </div>
+                    <i class="bento-content fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-amber-400 transition-colors"></i>
+                </a>
+
+                <!-- 3. GitHub Kartı -->
+                <a href="https://github.com/ssalihdinc" target="_blank" rel="noopener noreferrer" class="bento-card rounded-2xl p-5 sm:p-6 flex items-center justify-between gap-4 group">
+                    <div class="bento-content flex items-center gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0 group-hover:bg-emerald-500 group-hover:text-[#040807] transition-colors">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-mono text-[11px] text-slate-400">GITHUB</div>
+                            <div class="font-mono text-xs sm:text-sm font-semibold text-white truncate group-hover:text-emerald-400 transition-colors">
+                                github.com/ssalihdinc
+                            </div>
+                        </div>
+                    </div>
+                    <i class="bento-content fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-emerald-400 transition-colors"></i>
+                </a>
+
+                <!-- 4. Instagram Kartı -->
+                <a href="https://www.instagram.com/ssalihdinc" target="_blank" rel="noopener noreferrer" class="bento-card rounded-2xl p-5 sm:p-6 flex items-center justify-between gap-4 group">
+                    <div class="bento-content flex items-center gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0 group-hover:bg-amber-400 group-hover:text-[#040807] transition-colors">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-mono text-[11px] text-slate-400">INSTAGRAM</div>
+                            <div class="font-mono text-xs sm:text-sm font-semibold text-white truncate group-hover:text-amber-400 transition-colors">
+                                @ssalihdinc
+                            </div>
+                        </div>
+                    </div>
+                    <i class="bento-content fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-amber-400 transition-colors"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 border-t border-emerald-500/15 py-8 px-4 text-center">
+        <p data-i18n="footer_text" class="font-mono text-xs text-slate-500">
+            © 2026 Ahmet Salih Dinç — Bilişim Güvenliği Teknolojisi
+        </p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. KRİPTOLOJİK ŞİFRE ÇÖZME (CYBER-DECRYPT) ANİMASYONU
+        // ==========================================
+        let isDecrypting = false;
+
+        function runCryptologicDecrypt() {
+            if (isDecrypting) return;
+            isDecrypting = true;
+
+            const targets = [
+                { el: document.getElementById('decrypt-top'), text: 'Ahmet Salih', startOffset: 0 },
+                { el: document.getElementById('decrypt-dinc'), text: 'Dinç', startOffset: 11 }
+            ];
+            const shimmer = document.getElementById('hero-shimmer');
+            if (shimmer) shimmer.classList.remove('active');
+
+            const cipherPool = '#01X%&$@∆∑*+=?';
+            let frame = 0;
+            const framesPerLetter = 3.2; // Sakin, sinematik çözümleme temposu
+            const totalMaxLetters = 15;
+            const maxFrames = Math.ceil((totalMaxLetters + 6) * framesPerLetter);
+
+            const interval = setInterval(() => {
+                frame++;
+
+                targets.forEach(item => {
+                    if (!item.el) return;
+                    const targetStr = item.text;
+                    let output = '';
+
+                    for (let i = 0; i < targetStr.length; i++) {
+                        if (targetStr[i] === ' ') {
+                            output += ' ';
+                            continue;
+                        }
+                        const globalIndex = item.startOffset + i;
+                        const resolveFrame = (globalIndex + 2) * framesPerLetter;
+
+                        if (frame >= resolveFrame) {
+                            output += targetStr[i];
+                        } else {
+                            output += cipherPool[Math.floor(Math.random() * cipherPool.length)];
+                        }
+                    }
+
+                    item.el.textContent = output;
+                });
+
+                if (frame >= maxFrames) {
+                    clearInterval(interval);
+                    targets.forEach(item => {
+                        if (item.el) item.el.textContent = item.text;
+                    });
+                    if (shimmer) {
+                        void shimmer.offsetWidth;
+                        shimmer.classList.add('active');
+                    }
+                    isDecrypting = false;
+                }
+            }, 46);
+        }
+
+        function initHeroDecrypt() {
+            const trigger = document.getElementById('hero-name-trigger');
+            if (trigger) {
+                trigger.addEventListener('click', () => runCryptologicDecrypt());
+            }
+            setTimeout(runCryptologicDecrypt, 180);
+        }
+
+        // ==========================================
+        // 2. TAKTİKSEL SİBER DEVRE & ŞİFRELİ VERİ AKIŞI KANVASI
+        // ==========================================
+        function initCyberCircuitCanvas() {
+            const canvas = document.getElementById('cyber-circuit-canvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let traces = [];
+            let packets = [];
+            const mouse = { x: -9999, y: -9999 };
+
+            function buildCircuitTraces() {
+                traces = [];
+                packets = [];
+                const grid = 64;
+                const traceCount = Math.min(26, Math.max(12, Math.floor((width * height) / 58000)));
+
+                for (let t = 0; t < traceCount; t++) {
+                    let cx = Math.floor((Math.random() * width) / grid) * grid;
+                    let cy = Math.floor((Math.random() * height) / grid) * grid;
+                    const points = [{ x: cx, y: cy }];
+                    const segments = 3 + Math.floor(Math.random() * 4);
+
+                    for (let s = 0; s < segments; s++) {
+                        const dir = Math.floor(Math.random() * 6);
+                        const len = (1 + Math.floor(Math.random() * 3)) * grid;
+                        if (dir === 0) cx += len;
+                        else if (dir === 1) cx -= len;
+                        else if (dir === 2) cy += len;
+                        else if (dir === 3) cy -= len;
+                        else if (dir === 4) { cx += len * 0.7; cy += len * 0.7; }
+                        else { cx -= len * 0.7; cy += len * 0.7; }
+
+                        cx = Math.max(grid, Math.min(width - grid, cx));
+                        cy = Math.max(grid, Math.min(height - grid, cy));
+                        points.push({ x: cx, y: cy });
+                    }
+
+                    let totalLen = 0;
+                    for (let i = 0; i < points.length - 1; i++) {
+                        totalLen += Math.hypot(points[i + 1].x - points[i].x, points[i + 1].y - points[i].y);
+                    }
+
+                    if (totalLen > 90) {
+                        traces.push({
+                            points,
+                            totalLen,
+                            isGold: t % 4 === 0
+                        });
+                    }
+                }
+            }
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                buildCircuitTraces();
+            }
+
+            window.addEventListener('mousemove', e => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            }, { passive: true });
+
+            window.addEventListener('mouseleave', () => {
+                mouse.x = -9999;
+                mouse.y = -9999;
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function spawnEncryptedPacket() {
+                if (!traces.length || packets.length > 14) return;
+                const trace = traces[Math.floor(Math.random() * traces.length)];
+                packets.push({
+                    trace,
+                    dist: 0,
+                    speed: 0.75 + Math.random() * 0.85,
+                    isGold: trace.isGold || Math.random() > 0.72
+                });
+            }
+
+            function getPointAtDistance(points, targetDist) {
+                let acc = 0;
+                for (let i = 0; i < points.length - 1; i++) {
+                    const p1 = points[i];
+                    const p2 = points[i + 1];
+                    const segLen = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+                    if (acc + segLen >= targetDist && segLen > 0) {
+                        const ratio = (targetDist - acc) / segLen;
+                        return {
+                            x: p1.x + (p2.x - p1.x) * ratio,
+                            y: p1.y + (p2.y - p1.y) * ratio
+                        };
+                    }
+                    acc += segLen;
+                }
+                return points[points.length - 1];
+            }
+
+            let tick = 0;
+            let animFrameId = null;
+
+            function render() {
+                if (document.hidden) {
+                    animFrameId = null;
+                    return;
+                }
+                ctx.clearRect(0, 0, width, height);
+                tick++;
+                if (tick % 32 === 0) spawnEncryptedPacket();
+
+                for (let i = 0; i < traces.length; i++) {
+                    const tr = traces[i];
+                    const pts = tr.points;
+
+                    let nearBoost = 0;
+                    for (let j = 0; j < pts.length; j++) {
+                        const d = Math.hypot(mouse.x - pts[j].x, mouse.y - pts[j].y);
+                        if (d < 170) {
+                            nearBoost = Math.max(nearBoost, (1 - d / 170) * 0.14);
+                        }
+                    }
+
+                    ctx.beginPath();
+                    ctx.moveTo(pts[0].x, pts[0].y);
+                    for (let j = 1; j < pts.length; j++) {
+                        ctx.lineTo(pts[j].x, pts[j].y);
+                    }
+                    ctx.strokeStyle = tr.isGold
+                        ? `rgba(251, 191, 36, ${0.055 + nearBoost * 0.7})`
+                        : `rgba(16, 185, 129, ${0.065 + nearBoost})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    const startPt = pts[0];
+                    const endPt = pts[pts.length - 1];
+
+                    ctx.beginPath();
+                    ctx.arc(startPt.x, startPt.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(16, 185, 129, ${0.18 + nearBoost})`;
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(endPt.x, endPt.y, 2.5, 0, Math.PI * 2);
+                    ctx.strokeStyle = tr.isGold
+                        ? `rgba(251, 191, 36, ${0.24 + nearBoost})`
+                        : `rgba(16, 185, 129, ${0.24 + nearBoost})`;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+
+                for (let k = packets.length - 1; k >= 0; k--) {
+                    const pkt = packets[k];
+                    pkt.dist += pkt.speed;
+                    if (pkt.dist >= pkt.trace.totalLen) {
+                        packets.splice(k, 1);
+                        continue;
+                    }
+
+                    const pos = getPointAtDistance(pkt.trace.points, pkt.dist);
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = pkt.isGold ? 'rgba(251, 191, 36, 0.85)' : 'rgba(52, 211, 153, 0.85)';
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = pkt.isGold ? '#fbbf24' : '#10b981';
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+
+                animFrameId = requestAnimationFrame(render);
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && !animFrameId) {
+                    animFrameId = requestAnimationFrame(render);
+                }
+            });
+
+            render();
+        }
+
+        // ==========================================
+        // 3. BENTO & OPERATOR KART 3D EĞİM + SPOTLIGHT
+        // ==========================================
+        function initBentoEffects() {
+            document.querySelectorAll('.bento-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -1.8;
+                    const rotateY = ((x - centerX) / centerX) * 1.8;
+                    card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg)';
+                });
+            });
+        }
+
+        // ==========================================
+        // 4. PROJE VİTRİNİ VERİLERİ (5 PROJE — TR / EN)
+        // ==========================================
+        const projectsData = [
+            {
+                badge: { tr: "3D Stealth Mobil Oyunu", en: "3D Stealth Mobile Game" },
+                standard: "3D AI & WEBGL BUILD",
+                status: "LIVE_BUILD",
+                title: { tr: "Şaşkın Hırsız — 3D Stealth Mobil Oyunu", en: "Şaşkın Hırsız — 3D Stealth Mobile Game" },
+                summary: {
+                    tr: "Android, Unity ve C# ile geliştirilen 3D gizlilik (stealth) mobil oyunu. Muhafız yapay zekasının görüş konisi ve devriye rotaları, zeminde bırakılan ayak izi takibi ve çoklu dil desteği (localization) ile tasarlanıp canlı WebGL demosu ve GitHub kaynak deposuyla yayınlandı.",
+                    en: "A 3D stealth mobile game built with Android, Unity, and C# featuring guard AI vision cones and patrol routes, stealth footprint tracking, and multi-language localization, published with a live playable WebGL demo and GitHub source repository."
+                },
+                flow: {
+                    tr: ["3D Sahne & Karakter", "Muhafız AI Görüş Konisi", "Ayak İzi & Localization", "Android & Canlı Web Build"],
+                    en: ["3D Scene & Character", "Guard AI Vision Cone", "Footprints & Localization", "Android & Live Web Build"]
+                },
+                tags: ["Unity 3D", "C#", "Android Studio", "Guard AI Vision", "Localization", "GitHub Pages"],
+                links: {
+                    liveUrl: "https://ssalihdinc.github.io/saskin-hirsiz",
+                    liveLabel: { tr: "Oyunu Aç (Canlı)", en: "Play Game (Live)" },
+                    repoUrl: "https://github.com/ssalihdinc/saskin-hirsiz",
+                    repoLabel: { tr: "GitHub Reposu", en: "GitHub Repository" }
+                }
+            },
+            {
+                badge: { tr: "Kimlik & Erişim Yönetimi (IAM)", en: "Identity & Access Management (IAM)" },
+                standard: "OIDC / WEBAUTHN LoA-2",
+                status: "VERIFIED_LAB",
+                title: { tr: "Keycloak Step-Up Authentication (LoA-1 & LoA-2)", en: "Keycloak Step-Up Authentication (LoA-1 & LoA-2)" },
+                summary: {
+                    tr: "Bankacılık istemcileri için düşük riskli Bakiye_Goruntuleme (LoA-1) ve yüksek riskli EFT_Havale (LoA-2) kademeli kimlik doğrulama akışları tasarlandı. Hassas işlemlerde acr_values=2 tetiklenerek WebAuthn/OTP doğrulaması zorunlu kılındı ve OAuth2/OIDC token yaşam döngüsü doğrulandı.",
+                    en: "Designed LoA-1 (low-risk Bakiye_Goruntuleme) and LoA-2 (high-risk EFT_Havale) tiered authentication flows for banking clients. Triggered acr_values=2 on sensitive transfers to enforce WebAuthn/OTP step-up verification and validated OAuth2/OIDC token lifecycles."
+                },
+                flow: {
+                    tr: ["Bankacılık İstemcisi (LoA-1)", "Keycloak OIDC (acr_values=2)", "WebAuthn / OTP Step-up", "OIDC Token Doğrulama"],
+                    en: ["Banking Client (LoA-1)", "Keycloak OIDC (acr_values=2)", "WebAuthn / OTP Step-up", "OIDC Token Validation"]
+                },
+                tags: ["Keycloak", "OAuth2 / OIDC", "LoA-1 & LoA-2", "WebAuthn / OTP", "Postman"]
+            },
+            {
+                badge: { tr: "Uygulamalı Zafiyet Lab", en: "Applied Vulnerability Lab" },
+                standard: "OWASP TOP 10 MITIGATION",
+                status: "VERIFIED_LAB",
+                title: { tr: "Web & Uygulama Sunucu Güvenlik Lab", en: "Web & Application Server Security Lab" },
+                summary: {
+                    tr: "Python Flask ve SQLite tabanlı özel zafiyet ve yama laboratuvarı geliştirilerek Burp Suite Proxy ve Repeater ile SQL Injection, XSS, IDOR ve Mass Assignment zafiyetleri analiz edildi; OWASP Top 10 standartlarına uygun güvenli kod yamaları uygulandı.",
+                    en: "Developed a custom Python Flask & SQLite vulnerable/patched lab analyzed via Burp Suite Proxy and Repeater across SQL Injection, XSS, IDOR, and Mass Assignment flaws, implementing OWASP Top 10 aligned secure code mitigations."
+                },
+                flow: {
+                    tr: ["Flask & SQLite Hedef App", "Burp Suite Proxy / Repeater", "SQLi / XSS / IDOR / Mass Assign", "OWASP Top 10 Yamaları"],
+                    en: ["Flask & SQLite Target App", "Burp Suite Proxy / Repeater", "SQLi / XSS / IDOR / Mass Assign", "OWASP Top 10 Mitigations"]
+                },
+                tags: ["Python", "Flask", "SQLite", "Burp Suite", "OWASP Top 10", "Kali Linux"]
+            },
+            {
+                badge: { tr: "Ağ Güvenliği & SDN", en: "Network Security & SDN" },
+                standard: "OPENFLOW L2/L3 ISOLATION",
+                status: "VERIFIED_LAB",
+                title: { tr: "Mininet SDN Mikro-Segmentasyonu", en: "Mininet SDN Micro-Segmentation" },
+                summary: {
+                    tr: "OVSKernelSwitch ve OpenFlow akış kuralları ile izole IP alt ağları (192.168.1.0/24 ve 192.168.2.0/24) kurgulandı; segmentler arası yetkisiz L2/L3 paket geçişleri engellenerek ağ mikro-segmentasyon sınırları doğrulandı.",
+                    en: "Engineered isolated IP subnets (192.168.1.0/24 & 192.168.2.0/24) using OVSKernelSwitch and OpenFlow rules, blocking unauthorized cross-segment L2/L3 packets and verifying strict micro-segmentation boundaries."
+                },
+                flow: {
+                    tr: ["192.168.1.0/24 Alt Ağı", "OVSKernelSwitch (OpenFlow)", "SDN L2/L3 Akış İzolasyonu", "192.168.2.0/24 İzole Segment"],
+                    en: ["192.168.1.0/24 Subnet", "OVSKernelSwitch (OpenFlow)", "SDN L2/L3 Flow Isolation", "192.168.2.0/24 Isolated Subnet"]
+                },
+                tags: ["Mininet", "OpenFlow", "OVSKernelSwitch", "Python", "SDN Isolation"]
+            },
+            {
+                badge: { tr: "Sistem & Kriptografi", en: "Systems & Cryptography" },
+                standard: "SHA-256 TAMPER DETECTION",
+                status: "VERIFIED_TOOL",
+                title: { tr: "SHA-256 Disk & Dosya Bütünlük Otomasyonu", en: "SHA-256 Disk & File Integrity Automation" },
+                summary: {
+                    tr: "Python ile geliştirilen otomatik yedekleme ve kriptografik bütünlük denetim aracı. SHA-256 özet doğrulaması ile dosya/disk imajlarında yetkisiz değişiklikleri (tamper-detection) tespit eder ve yalnızca bütünlüğü doğrulanan arşivlerden geri yükleme (restore) yapar.",
+                    en: "Python-based automated backup and cryptographic integrity verification utility. Uses SHA-256 hash digests for tamper-detection on file and disk images before executing verified restore operations."
+                },
+                flow: {
+                    tr: ["Dosya / Disk İmajı Kaynağı", "SHA-256 Özet Üretimi", "Tamper-Detection Kontrolü", "Bütünlük Doğrulamalı Restore"],
+                    en: ["File / Disk Image Source", "SHA-256 Digest Generation", "Tamper-Detection Check", "Integrity-Verified Restore"]
+                },
+                tags: ["Python", "SHA-256", "Automated Backup", "Tamper-Detection", "Integrity Restore"]
+            }
+        ];
+
+        let currentLang = 'tr';
+        let activeProjectIndex = 0;
+
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const isActive = btn.getAttribute('data-filter') === category;
+                btn.className = isActive
+                    ? 'filter-pill px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 transition-all cursor-pointer'
+                    : 'filter-pill px-3 py-1 rounded-full bg-[#09120f] border border-emerald-500/15 text-slate-400 hover:text-white transition-all cursor-pointer';
+            });
+
+            let firstVisibleIndex = null;
+            let currentStillVisible = false;
+
+            document.querySelectorAll('.project-tab').forEach(tab => {
+                const idx = Number(tab.getAttribute('data-proj'));
+                const matches = category === 'all' || tab.getAttribute('data-cat') === category;
+                tab.classList.toggle('hidden', !matches);
+                if (matches) {
+                    if (firstVisibleIndex === null) firstVisibleIndex = idx;
+                    if (idx === activeProjectIndex) currentStillVisible = true;
+                }
+            });
+
+            if (!currentStillVisible && firstVisibleIndex !== null) {
+                selectProject(firstVisibleIndex);
+            }
+        }
+
+        function selectProject(index) {
+            activeProjectIndex = index;
+            document.querySelectorAll('.project-tab').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+
+            const panelBody = document.getElementById('detail-panel-body');
+            if (panelBody) {
+                panelBody.style.opacity = '0.35';
+                setTimeout(() => {
+                    renderProjectDetail();
+                    panelBody.style.opacity = '1';
+                }, 110);
+            } else {
+                renderProjectDetail();
+            }
+        }
+
+        function renderProjectDetail() {
+            const proj = projectsData[activeProjectIndex];
+            document.getElementById('detail-badge').textContent = proj.badge[currentLang];
+            document.getElementById('detail-standard').textContent = proj.standard || 'SECURITY_VERIFIED';
+            document.getElementById('detail-title').textContent = proj.title[currentLang];
+            document.getElementById('detail-summary').textContent = proj.summary[currentLang];
+            document.getElementById('detail-status').textContent = proj.status || 'VERIFIED_LAB';
+
+            const flowContainer = document.getElementById('detail-flow');
+            const steps = proj.flow[currentLang];
+            flowContainer.innerHTML = steps.map((step, idx) => {
+                const isLast = idx === steps.length - 1;
+                const nodeStyle = idx === 0
+                    ? 'border-slate-700 text-slate-200 bg-[#08100e]'
+                    : isLast
+                        ? 'border-emerald-500/45 text-emerald-400 bg-emerald-500/10'
+                        : 'border-amber-500/35 text-amber-300 bg-amber-500/10';
+                const arrow = !isLast
+                    ? `<i class="fa-solid fa-arrow-right text-slate-600 text-[10px] mx-0.5"></i>`
+                    : '';
+                return `<span class="px-3 py-2 rounded-lg border ${nodeStyle}">${step}</span>${arrow}`;
+            }).join('');
+
+            const actionsContainer = document.getElementById('detail-actions');
+            if (proj.links) {
+                actionsContainer.classList.remove('hidden');
+                actionsContainer.classList.add('flex');
+                actionsContainer.innerHTML = `
+                    <a href="${proj.links.liveUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#040807] font-semibold text-xs transition-all inline-flex items-center gap-2 shadow-[0_0_22px_-4px_rgba(16,185,129,0.5)]">
+                        <i class="fa-solid fa-play text-[11px]"></i>
+                        <span>${proj.links.liveLabel[currentLang]}</span>
+                    </a>
+                    <a href="${proj.links.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#040807] hover:bg-[#0e1815] text-slate-200 border border-emerald-500/30 hover:border-amber-400/60 font-mono text-xs transition-all inline-flex items-center gap-2">
+                        <i class="fa-brands fa-github text-amber-400"></i>
+                        <span>${proj.links.repoLabel[currentLang]}</span>
+                    </a>
+                `;
+            } else {
+                actionsContainer.classList.add('hidden');
+                actionsContainer.classList.remove('flex');
+                actionsContainer.innerHTML = '';
+            }
+
+            const tagsContainer = document.getElementById('detail-tags');
+            tagsContainer.innerHTML = proj.tags.map(tag =>
+                `<span class="px-2.5 py-1 rounded-md bg-[#040807]/90 border border-emerald-500/20 text-slate-300">${tag}</span>`
+            ).join('');
+        }
+
+        // ==========================================
+        // 5. TR / EN DİL ÇEVİRİ SİSTEMİ
+        // ==========================================
+        const i18n = {
+            tr: {
+                nav_about: "Hakkımda",
+                nav_projects: "Projeler",
+                nav_contact: "İletişim",
+                hero_pill: "CYBERSECURITY & 3D GAME DEV // OMÜ",
+                hero_lead: "Sunucu ve ağ mimarileri, kimlik ve erişim yönetimi (IAM), uygulama güvenliği ve 3D Indie oyun geliştirme alanlarında üretim yapan Bilişim Güvenliği Teknolojisi öğrencisi.",
+                tag_rb: "Red / Blue Team",
+                tag_iam: "IAM & Step-up Auth",
+                tag_sdn: "Network Micro-Segmentation",
+                tag_game: "3D Indie Game Dev",
+                op_age_loc: "YAŞ / KONUM",
+                op_uni: "BÖLÜM",
+                op_dept_val: "Bilişim Güvenliği Teknolojisi",
+                op_telemetry: "ACTIVE ENGINEERING DOMAINS",
+                hero_cta1: "Projeleri İncele",
+                hero_cta2: "İletişime Geç",
+                sec1_title: "Hakkımda & Akademik Odak",
+                about_tag: "KİMLİK & MÜHENDİSLİK YAKLAŞIMI",
+                about_p1: 'Merhaba, ben <strong class="text-white font-semibold">Ahmet Salih Dinç</strong>. 21 yaşındayım, Ankara doğumluyum ve <strong class="text-emerald-400 font-medium">Ondokuz Mayıs Üniversitesi (OMÜ) Bilişim Güvenliği Teknolojisi</strong> bölümünde eğitimime devam ediyorum.',
+                about_p2: 'Uygulamalı ofansif ve defansif laboratuvar çalışmalarıyla web uygulama zafiyet analizi, Keycloak tabanlı kimlik ve erişim yönetimi (IAM) ile Mininet SDN ağ segmentasyonu üzerine uzmanlaşıyorum. Güvenlik araştırmalarımın yanında <strong class="text-slate-200 font-medium">Unity, C# ve Android Studio ile 3D Indie mobil oyun geliştirme</strong> projeleri üreterek sistem mühendisliğini yaratıcı yazılım mimarisiyle birleştiriyorum.',
+                about_focus_badge: "Red/Blue Lab • IAM • SDN • 3D Dev",
+                eco_sec_lbl: "SİBER GÜVENLİK, IAM & AĞ ALTYAPISI",
+                eco_dev_lbl: "3D OYUN & YAZILIM GELİŞTİRME",
+                m_city: "Ankara",
+                dept_title: "Dört Temel Teknik Uzmanlık Alanı",
+                p1_title: "Ofansif & Web Güvenliği",
+                p1_desc: "Burp Suite ile HTTP trafik analizi, OWASP Top 10 zafiyet tespiti (SQLi, XSS, IDOR) ve güvenli kod yamaları.",
+                p2_title: "Kimlik & Erişim Yönetimi",
+                p2_desc: "Keycloak, OAuth2/OIDC token güvenliği, MFA ve risk odaklı Step-up Authentication (LoA-1 / LoA-2) akışları.",
+                p3_title: "Ağ Mimarisi & SDN",
+                p3_desc: "Mininet & OpenFlow ile alt ağ izolasyonu, SDN akış denetimi ve ağ içi yanal hareket engelleme.",
+                p4_title: "3D Oyun Geliştirme",
+                p4_desc: "Unity, C# ve Android Studio ile 3D sahne tasarımı, muhafız AI görüş konisi ve gizlilik (stealth) mekanikleri.",
+                sec2_title: "Projeler & Mimari Vitrin",
+                flt_all: "Tümü",
+                flt_sec: "Siber Güvenlik",
+                flt_game: "Oyun Geliştirme",
+                flt_net: "Ağ & Sistem",
+                proj0_name: "Şaşkın Hırsız — 3D Stealth Mobil Oyunu",
+                proj0_short: "Unity / C# / Android, Muhafız AI Görüş Konisi & Çoklu Dil",
+                proj1_name: "Keycloak Step-Up Authentication (LoA-1 & LoA-2)",
+                proj1_short: "OAuth2/OIDC, WebAuthn/OTP & Bankacılık İstemci Akışları",
+                proj2_name: "Web & Uygulama Sunucu Güvenlik Lab",
+                proj2_short: "SQLi, XSS, IDOR, Mass Assignment & OWASP Top 10 Yamaları",
+                proj3_name: "Mininet SDN Mikro-Segmentasyonu",
+                proj3_short: "192.168.1.0/24 & 192.168.2.0/24 İzole Alt Ağlar, OpenFlow",
+                proj4_name: "SHA-256 Disk & Dosya Bütünlük Otomasyonu",
+                proj4_short: "Python Otomatik Yedekleme & Kurcalama Tespiti (Tamper-Detection)",
+                flow_caption: "SİSTEM & VERİ AKIŞ DİYAGRAMI",
+                stack_label: "Kullanılan Teknolojiler & Araçlar",
+                contact_title: "İletişim",
+                contact_sub: "Staj, proje iş birlikleri veya teknik görüşmeler için doğrudan ulaşabilirsiniz.",
+                copy_btn: "Kopyala",
+                footer_text: "© 2026 Ahmet Salih Dinç — Bilişim Güvenliği Teknolojisi"
+            },
+            en: {
+                nav_about: "About",
+                nav_projects: "Projects",
+                nav_contact: "Contact",
+                hero_pill: "CYBERSECURITY & 3D GAME DEV // OMU",
+                hero_lead: "Information Security Technology student building across server and network architectures, Identity & Access Management (IAM), application security, and 3D Indie game development.",
+                tag_rb: "Red / Blue Team",
+                tag_iam: "IAM & Step-up Auth",
+                tag_sdn: "Network Micro-Segmentation",
+                tag_game: "3D Indie Game Dev",
+                op_age_loc: "AGE / LOCATION",
+                op_uni: "DEPARTMENT",
+                op_dept_val: "Information Security Technology",
+                op_telemetry: "ACTIVE ENGINEERING DOMAINS",
+                hero_cta1: "Explore Projects",
+                hero_cta2: "Get in Touch",
+                sec1_title: "About & Academic Focus",
+                about_tag: "IDENTITY & ENGINEERING APPROACH",
+                about_p1: 'Hello, I am <strong class="text-white font-semibold">Ahmet Salih Dinç</strong>. I am 21 years old, born in Ankara, and currently studying <strong class="text-emerald-400 font-medium">Information Security Technology at Ondokuz Mayıs University (OMÜ)</strong>.',
+                about_p2: 'Through hands-on offensive and defensive lab work, I focus on web application vulnerability analysis, Keycloak-based Identity & Access Management (IAM), and Mininet SDN network segmentation. Alongside my security research, I develop <strong class="text-slate-200 font-medium">3D Indie mobile games with Unity, C#, and Android Studio</strong>—blending systems engineering with creative software architecture.',
+                about_focus_badge: "Red/Blue Lab • IAM • SDN • 3D Dev",
+                eco_sec_lbl: "CYBERSECURITY, IAM & NETWORK STACK",
+                eco_dev_lbl: "3D GAME & SOFTWARE DEVELOPMENT",
+                m_city: "Ankara",
+                dept_title: "Four Core Technical Pillars",
+                p1_title: "Offensive & Web Security",
+                p1_desc: "HTTP traffic inspection with Burp Suite, OWASP Top 10 flaw detection (SQLi, XSS, IDOR), and secure patching.",
+                p2_title: "Identity & Access Management",
+                p2_desc: "Keycloak, OAuth2/OIDC token security, MFA, and risk-based Step-up Authentication (LoA-1 / LoA-2) flows.",
+                p3_title: "Network Architecture & SDN",
+                p3_desc: "Subnet isolation with Mininet & OpenFlow, SDN flow control, and preventing lateral movement.",
+                p4_title: "3D Game Development",
+                p4_desc: "3D scene design in Unity, C# & Android Studio, guard AI vision cones, and stealth gameplay mechanics.",
+                sec2_title: "Projects & Architecture Showcase",
+                flt_all: "All",
+                flt_sec: "Cybersecurity",
+                flt_game: "Game Dev",
+                flt_net: "Network & Systems",
+                proj0_name: "Şaşkın Hırsız — 3D Stealth Mobile Game",
+                proj0_short: "Unity / C# / Android, Guard AI Vision Cones & Localization",
+                proj1_name: "Keycloak Step-Up Authentication (LoA-1 & LoA-2)",
+                proj1_short: "OAuth2/OIDC, WebAuthn/OTP & Banking Client Flows",
+                proj2_name: "Web & Application Server Security Lab",
+                proj2_short: "SQLi, XSS, IDOR, Mass Assignment & OWASP Top 10 Mitigations",
+                proj3_name: "Mininet SDN Micro-Segmentation",
+                proj3_short: "192.168.1.0/24 & 192.168.2.0/24 Isolated Subnets, OpenFlow",
+                proj4_name: "SHA-256 Disk & File Integrity Automation",
+                proj4_short: "Python Automated Backup & Tamper-Detection Restore",
+                flow_caption: "SYSTEM & DATA FLOW DIAGRAM",
+                stack_label: "Technologies & Tools Used",
+                contact_title: "Contact",
+                contact_sub: "Feel free to reach out directly for internships, project collaborations, or technical discussions.",
+                copy_btn: "Copy",
+                footer_text: "© 2026 Ahmet Salih Dinç — Information Security Technology"
+            }
+        };
+
+        const htmlFields = new Set(['about_p1', 'about_p2']);
+
+        document.getElementById('lang-btn').addEventListener('click', () => {
+            currentLang = currentLang === 'tr' ? 'en' : 'tr';
+            document.documentElement.lang = currentLang;
+
+            document.getElementById('lang-tr').className = currentLang === 'tr' ? 'text-emerald-400' : 'text-slate-400';
+            document.getElementById('lang-en').className = currentLang === 'en' ? 'text-emerald-400' : 'text-slate-400';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const val = i18n[currentLang][key];
+                if (!val) return;
+                if (htmlFields.has(key)) {
+                    el.innerHTML = val;
+                } else {
+                    el.textContent = val;
+                }
+            });
+
+            renderProjectDetail();
+            showToast(currentLang === 'tr' ? 'Dil Türkçe olarak güncellendi.' : 'Language switched to English.');
+        });
+
+        // ==========================================
+        // 6. E-POSTA KOPYALAMA & TOAST BİLDİRİMİ
+        // ==========================================
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#09120f] border border-emerald-500/40 text-slate-100 font-mono text-xs shadow-2xl transition-all duration-300 translate-y-2 opacity-0';
+            el.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i><span>${message}</span>`;
+            container.appendChild(el);
+
+            requestAnimationFrame(() => {
+                el.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                el.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => el.remove(), 300);
+            }, 2800);
+        }
+
+        function copyEmail() {
+            const email = 'aahmetdinc0606@gmail.com';
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(currentLang === 'tr' ? `E-posta kopyalandı: ${email}` : `Email copied: ${email}`);
+            } catch (err) {
+                showToast('Kopyalama başarısız.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ==========================================
+        // 7. ÜST LAZER İLERLEME ÇUBUĞU, AKTİF MENÜ & SCROLL REVEAL
+        // ==========================================
+        const navSections = document.querySelectorAll('section[id]');
+        const navPills = document.querySelectorAll('.nav-pill');
+        const progressBar = document.getElementById('scroll-progress');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (progressBar && docHeight > 0) {
+                const percent = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+                progressBar.style.width = `${percent}%`;
+            }
+
+            let current = 'hakkimda';
+            navSections.forEach(sec => {
+                const id = sec.getAttribute('id');
+                if (id === 'hero-section') return;
+                const top = sec.getBoundingClientRect().top + window.scrollY;
+                if (window.scrollY >= top - 180) {
+                    current = id;
+                }
+            });
+            navPills.forEach(pill => {
+                pill.classList.toggle('active', pill.getAttribute('data-nav') === current);
+            });
+        }, { passive: true });
+
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-block').forEach(el => observer.observe(el));
+        }
+
+        window.onload = function () {
+            initHeroDecrypt();
+            initCyberCircuitCanvas();
+            initBentoEffects();
+            initScrollReveal();
+            renderProjectDetail();
+        };
+    </script>
+</body>
+</html>
