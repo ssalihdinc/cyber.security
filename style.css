@@ -11,7 +11,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid #f
 ul,ol{list-style:none}
 
 /* Bölümler: metin sahnenin üstünde, kutu yok; arkasında yalnızca kenardan gelen gölge var */
-section{position:relative;height:170vh}
+section{position:relative;height:120vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:4rem 7vw}
 .perde{position:fixed;inset:0;height:100vh;height:100lvh;pointer-events:none;opacity:0;transition:opacity .55s}
 .perde.nav{opacity:1;left:auto;width:16rem;background:radial-gradient(ellipse 100% 42% at 100% 50%,#050608e0 0,#0506089e 50%,#05060800 100%)}
